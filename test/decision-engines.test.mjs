@@ -84,7 +84,7 @@ test('Auto Switcher remains Rise/Fall-only and market-pinned', () => {
 
 test('V0.5.21 seeds NEXORA market memory from already-loaded Deriv history', () => {
   assert.match(html, /function seedMachineFromHistory\(m\)/);
-  assert.match(html, /m\.historyReady=true;seedMachineFromHistory\(m\);rebuildTests\(m\)/);
+  assert.match(html, /m\.historyReady=m\.ticks\.length>=100;seedMachineFromHistory\(m\);rebuildTests\(m\)/);
   assert.match(html, /machineObserveTick\(m,m\.ticks\[i\]\.quote,i\?m\.ticks\[i-1\]\.quote:null\)/);
 });
 

@@ -1,3 +1,13 @@
+## 0.6.9 — Matches accuracy, payout parity and tick continuity
+
+- Preserve existing market objects and tick histories across Deriv active-symbol refresh/reconnect.
+- Merge history/live ticks by `(epoch, quote)` so distinct ticks sharing a second are not discarded.
+- Require 100 valid historical ticks before marking a market history-ready.
+- Serialize proposal requests through a bounded shared queue with rate-limit backoff.
+- Use a fresh actual Matches Printer proposal multiplier (`payout / ask_price`) as the reference for all other automated cards; reject lower actual quote multipliers without altering payout.
+- Require at least 100 Matches walk-forward forecasts and a 95% Wilson lower confidence bound above the 10% random baseline before Matches can trade or provide a payout reference.
+- Preserve all eight independent specialist strategies, manual trading, auth, transaction accounting, scanner controls and risk limits.
+
 ## 0.6.6 — video-reference scanner controls
 
 - Replaced the transaction drawer's global Stop all scanners and Reset selected controls with a live “Scanning the market” status panel and green terminal-style feed populated only by real application log events.

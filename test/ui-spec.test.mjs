@@ -203,3 +203,12 @@ test('v0.6.7 releases each Deriv contract stream after settlement', () => {
   assert.match(html, /d\.subscription&&d\.subscription\.id/);
   assert.match(html, /forget:t\.subscriptionId/);
 });
+
+
+test("v0.6.9 matches the reference Run Nexora AI scanning overlay workflow", async () => {
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  assert.match(html, /id="premiumRunAll"[^>]*>▶ Run Nexora AI/);
+  assert.match(html, /scanOverlayTitle.*Scanning the market/s);
+  assert.match(html, /overlay.classList.add\("show"\)/);
+  assert.match(html, /LIVE SCANNING/);
+});

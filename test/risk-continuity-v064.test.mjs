@@ -32,8 +32,8 @@ test('v0.6.6 exposes the actual paused/risk reason instead of a false generic RU
   assert.match(html, /max loss reached\|risk budget cannot support/);
 });
 
-test('all app and auth surfaces identify v0.6.6', () => {
-  assert.match(html, /APP_VERSION="0\.6\.7"/);
-  assert.match(auth, /APP_VERSION = '0\.6\.7'/);
-  assert.match(worker, /APP_VERSION = '0\.6\.7'/);
+test('all app and auth surfaces identify v0.6.9', () => {
+  assert.match(html, /APP_VERSION="0\.6\.9"/);
+  assert.match(auth, /APP_VERSION = '0\.6\.9'/);
+  assert.match(worker, /APP_VERSION = '0\.6\.9'/);
 });
